@@ -4,6 +4,31 @@
 > dikerjakan AI agent (atau developer) WAJIB menambahkan satu entry baru di
 > bagian `## Unreleased
 
+### [2026-12-08] Align competition timelines to official schedule and format ISO timeline dates
+
+- **Tipe:** Bugfix & Content Update (FE + BE + D1 Migration)
+- **Scope:** Merapikan format tanggal ISO pada timeline kompetisi ke `YYYY-MM-DD`, menyelaraskan jadwal publik (Landing `/`, Overview `/competitions`, FAQ Business Case, dan 8 milestone resmi di DB `competition_timeline_items`), tanpa menyentuh tabel pendaftaran/berkas/deadline panitia.
+- **Ringkasan:**
+  - **Frontend:**
+    - Menambahkan `formatTimelineDate()` di `src/utils/formatDate.ts` (reuse `wibDateKey`) dan menerapkannya di `CompetitionTimelineSection.tsx` & `DashboardActivityDetail.tsx` agar ISO timestamp tidak pernah tampil mentah.
+    - Memperbarui timeline statis di `landingContent.ts` & `competitionsContent.ts` (memperbaiki typo `4 Jan 2027`, menghapus `.slice(0, 4)` dan disclaimer sementara di `CompetitionTimelineSection.tsx`), serta FAQ Business Case di `competitionDetailContent.ts` (`13 December 2026`).
+  - **Backend & D1:**
+    - Mengembalikan `t.occurs_at` langsung pada `GET /competitions/:slug` (`backend/src/modules/competitions/routes.ts`) agar tanggal tunggal (`13 Dec 2026` dst.) tidak dikonversi jadi ISO.
+    - Menambahkan migration terisolasi `backend/migrations/0014_official_competition_timeline.sql` (khusus tabel `competition_timeline_items`, 8 milestone × 3 kompetisi), menyinkronkan blok `-- Timeline Items` di `backend/seed/seed.sql`, dan menambah test di `backend/test/calendarDate.test.ts`.
+- **File diubah / ditambah:**
+  - `src/utils/formatDate.ts`
+  - `src/features/competitions/CompetitionTimelineSection.tsx`
+  - `src/features/competitions/competitionsContent.ts`
+  - `src/features/competitions/competitionDetailContent.ts`
+  - `src/features/landing/landingContent.ts`
+  - `src/features/dashboard/DashboardActivityDetail.tsx`
+  - `backend/src/modules/competitions/routes.ts`
+  - `backend/migrations/0014_official_competition_timeline.sql`
+  - `backend/seed/seed.sql`
+  - `backend/test/calendarDate.test.ts`
+  - `amunisi/CHANGELOG.md`
+- **Breaking change:** Tidak ada. Semua modul backward-compatible; tabel peserta, tim, batch pendaftaran, dan `requirement_templates` tidak tersentuh.
+
 ### [2026-11-07] Remove public/private team visibility and enforce join exclusively by team code with prominent leader code view
 
 - **Tipe:** Refactor & UI Improvement (FE)

@@ -106,7 +106,7 @@ competitionRoutes.get("/:slug", optionalAuth, async (c) => {
     isRegisteredByUser,
     description: comp.description,
     timeline: timelineRows.results.map((t) => ({
-      date: toWib(t.occurs_at),
+      date: t.occurs_at,
       label: t.label,
     })),
     totalPrizePool: formatCurrency(comp.total_prize_pool_idr),

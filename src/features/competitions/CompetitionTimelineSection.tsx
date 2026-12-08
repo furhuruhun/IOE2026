@@ -2,6 +2,7 @@
 
 import { useRef, type CSSProperties } from "react";
 import { CTA_GRADIENT } from "@/components/ui/Navbar";
+import { formatTimelineDate } from "@/utils/formatDate";
 import { overallTimelineItems, type OverallTimelineItem } from "./competitionsContent";
 
 // F-25 — timeline keseluruhan kompetisi. Horizontal Zig-Zag Timeline (scroll-x, node
@@ -126,7 +127,7 @@ function TimelineCard({ item, onTop }: { item: OverallTimelineItem; onTop: boole
       >
         <p className="text-center font-ui text-s6 md:text-s3">{item.label}</p>
         <div className="mb-2 mt-2 h-px w-full bg-neutral-1000 md:mb-4" />
-        <p className="text-center font-body text-b4 md:text-b2">{item.date}</p>
+        <p className="text-center font-body text-b4 md:text-b2">{formatTimelineDate(item.date)}</p>
       </div>
     </div>
   );
@@ -209,7 +210,7 @@ export function CompetitionTimelineSection() {
   const isDevelopment = process.env.NODE_ENV === "development";
   const items = isDevelopment
     ? overallTimelineItems
-    : overallTimelineItems.slice(0, 4).map((item) => ({ ...item, status: "future" as const }));
+    : overallTimelineItems.map((item) => ({ ...item, status: "future" as const }));
 
   return (
     <section
@@ -221,7 +222,6 @@ export function CompetitionTimelineSection() {
         items={items}
         ariaLabel="Timeline kompetisi, geser untuk melihat jadwal lainnya"
       />
-      {!isDevelopment && <p className="mt-4 text-center font-body text-b3 text-neutral-800">Tanggal masih sementara dan dapat berubah sesuai keputusan panitia.</p>}
     </section>
   );
 }

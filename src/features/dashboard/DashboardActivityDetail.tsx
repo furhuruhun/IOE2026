@@ -13,6 +13,7 @@ import { ActivityTeamActions } from './ActivityTeamActions';
 import { RequirementCard } from './RequirementCard';
 import { CompetitionDetailContactSection } from '@/features/competitions/CompetitionDetailContactSection';
 import { discordInviteUrl } from '@/features/competitions/competitionsContent';
+import { formatTimelineDate } from '@/utils/formatDate';
 
 const guidebookUrls: Record<string, string> = {
   'business-case-competition': 'https://drive.google.com/file/d/12-Q3lToIjNRoYlvMqVaxMZ8wHJHMH7c0/view?usp=sharing',
@@ -227,7 +228,7 @@ export function DashboardActivityDetail({ slug }: { slug: string }) {
                 <ol className="flex flex-col gap-3 text-b3 text-neutral-700">
                   {data.timeline.map((item, index) => (
                     <li key={index}>
-                      <strong>{item.date}</strong> — {item.label}
+                      <strong>{formatTimelineDate(item.date)}</strong> — {item.label}
                     </li>
                   ))}
                 </ol>
