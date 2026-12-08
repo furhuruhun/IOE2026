@@ -81,7 +81,7 @@ export const timelineItems: TimelineItem[] = [
   { id: "milestone-01", title: "Competition - Early Bird Registration", dateLabel: "10 - 15 Nov 2026" },
   { id: "milestone-02", title: "Competition - Normal Registration", dateLabel: "16 - 30 Nov 2026" },
   { id: "milestone-03", title: "Competition - Last Chance Registration", dateLabel: "1 - 12 Dec 2026" },
-  { id: "milestone-04", title: "Competition - Preliminary Round", dateLabel: "13 Dec 2026" },
+  { id: "milestone-04", title: "Competition - Preliminary Round Deadline", dateLabel: "13 Dec 2026" },
   { id: "milestone-05", title: "Competition - Semifinalist Announcement", dateLabel: "18 Dec 2026" },
   { id: "milestone-06", title: "2-Day Professional Short Course", dateLabel: "22 - 23 Jan 2027" },
   { id: "milestone-07", title: "Competition - Finalist Announcement", dateLabel: "22 Jan 2027" },
