@@ -77,7 +77,7 @@ export const ERROR_CATALOG: Record<ErrorCode, ErrorMeta> = {
   },
   FILE_TOO_LARGE: {
     status: 400,
-    message: "Ukuran file melebihi 5 MB",
+    message: "Ukuran file melebihi 20 MB",
   },
   INVALID_FILE_FORMAT: {
     status: 400,

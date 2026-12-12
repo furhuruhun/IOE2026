@@ -263,7 +263,7 @@ export function AdminSubmissionSettingsPanel() {
                 rows={3}
                 value={form.instructions}
                 onChange={(e) => setForm({ ...form, instructions: e.target.value })}
-                placeholder="Contoh: Upload proposal final maksimal 20 halaman / 5mb. Gunakan format yang ditentukan."
+                placeholder="Contoh: Upload proposal final maksimal 20 halaman / 20mb. Gunakan format yang ditentukan."
               />
             </label>
 

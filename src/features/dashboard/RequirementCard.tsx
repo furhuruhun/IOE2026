@@ -133,7 +133,7 @@ export function RequirementCard({ item, competitionId }: { item: RequirementItem
               <Icon icon="mdi:cloud-upload-outline" className="size-12 text-primary-600" />
               <button type="button" disabled={disabled} onClick={() => input.current?.click()} className="text-b3 text-secondary-1000 disabled:cursor-default">Tarik atau pilih file — bukti akan langsung terupload otomatis</button>
             </>}
-            <p className="text-b4 text-neutral-700">{item.acceptedFormats.join(', ').toUpperCase()}, maks 5MB</p>
+            <p className="text-b4 text-neutral-700">{item.acceptedFormats.join(', ').toUpperCase()}, maks 20MB</p>
             {errors.file && <p id={`${item.requirementId}-error`} role="alert" className="text-b3 text-error-1000">{errors.file.message}</p>}
           </div>
           {toast && <><Toast status="error" title={toast} onDismiss={() => setToast(null)} /><Button size="sm" variant="ghost" disabled={disabled} onClick={retry}>Coba lagi</Button></>}

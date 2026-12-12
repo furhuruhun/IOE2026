@@ -14,9 +14,15 @@ export async function requirementProxy(request: Request, id: string, requirement
   if (base) {
     try {
       const suffix = requirementId ? `/${encodeURIComponent(requirementId)}${request.method === 'POST' ? '/upload' : ''}` : '';
-      const body = request.method === 'POST' ? await request.formData() : undefined;
+      const contentType = request.headers.get('content-type');
+      const body = request.method === 'POST' ? await request.arrayBuffer() : undefined;
       const upstream = await fetch(`${base}/competitions/${encodeURIComponent(id)}/requirements${suffix}`, {
-        method: request.method, headers: { Authorization: `Bearer ${token}` }, body,
+        method: request.method,
+        headers: {
+          Authorization: `Bearer ${token}`,
+          ...(request.method === 'POST' && contentType ? { 'Content-Type': contentType } : {}),
+        },
+        body,
       });
       const response = NextResponse.json(await upstream.json(), { status: upstream.status });
       if (upstream.status === 401) response.cookies.set(COOKIE_NAME, '', CLEAR_AUTH_COOKIE_OPTIONS);

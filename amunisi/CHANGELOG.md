@@ -4,6 +4,28 @@
 > dikerjakan AI agent (atau developer) WAJIB menambahkan satu entry baru di
 > bagian `## Unreleased
 
+### [2026-12-12 21:15] Extend maximum file upload size limit to 20 MB
+
+- **Tipe:** Config
+- **Scope:** Validasi ukuran unggah berkas di Frontend, Next.js Proxy/Middleware, dan Backend Cloudflare Workers (`src/utils`, `src/constants`, `src/features`, `src/lib`, `next.config.ts`, `backend/src/lib`).
+- **Ringkasan:** Menaikkan batas maksimal ukuran upload file dari 5 MB menjadi 20 MB (`20 * 1024 * 1024` byte) di seluruh layer aplikasi (validator FE, pesan error, label UI, Next.js 16 `proxyClientMaxBodySize`, dan validator BE) serta mengoptimasi penerusan body multipart di `requirementProxy.ts` agar hemat memori untuk file 20 MB.
+- **File diubah:**
+  - `backend/src/lib/files.ts` — menaikkan `MAX_FILE_BYTES` menjadi `20 * 1024 * 1024`.
+  - `backend/src/lib/errors.ts` — memperbarui pesan error `FILE_TOO_LARGE` menjadi `"Ukuran file melebihi 20 MB"`.
+  - `backend/test/requirements.test.ts` — menyesuaikan batas test `FILE_TOO_LARGE` ke > 20 MB (21 MB).
+  - `backend/README.md` — memperbarui dokumentasi batas ukuran unggah ke 20 MB.
+  - `src/utils/validateDocument.ts` — menaikkan `MAX_DOCUMENT_BYTES` menjadi `20 * 1024 * 1024` (20 MB).
+  - `src/constants/errorMessages.ts` — memperbarui pesan `FILE_TOO_LARGE` menjadi `"Ukuran file melebihi 20 MB"`.
+  - `src/features/dashboard/RequirementCard.tsx` — memperbarui teks batas ukuran kartu dokumen menjadi `maks 20MB`.
+  - `src/features/admin/AdminSubmissionSettingsPanel.tsx` — memperbarui contoh placeholder instruksi submisi menjadi `20mb`.
+  - `src/features/events/RegistrationFoundationForm.tsx` — memperbarui keterangan ukuran maksimal CV dan bukti pembayaran event menjadi `maks 20 MB`.
+  - `src/lib/requirementProxy.ts` — meneruskan payload multipart sebagai `ArrayBuffer` beserta header `Content-Type` asli tanpa re-parse `FormData` untuk menekan penggunaan memori pada upload 20 MB.
+  - `next.config.ts` — menambahkan `experimental.proxyClientMaxBodySize: '50mb'` agar middleware/proxy Next.js 16 tidak memotong request body di batas default 10 MB.
+  - `amunisi/ERROR_HANDLING_FE.md` — menyelaraskan pesan mapping `FILE_TOO_LARGE` ke 20 MB.
+- **Terkait requirement:** F-20, F-56, `POST /competitions/:id/requirements/:requirementId/upload`, `POST /events/:slug/register`.
+- **Breaking change:** Tidak
+- **Belum selesai / follow-up:** Dokumen rujukan statis (`amunisi/PRD_IOE_2027_v4.md`, `amunisi/API_CONTRACT (2).md`, `amunisi/TECHNICAL_CONSTRAINTS_FE (1).md`, `amunisi/BACKEND_IMPLEMENTATION.md`, `amunisi/design_system_final.md`) masih mencantumkan angka lama (500 KB) dan dapat disinkronkan manual bila diperlukan.
+
 ### [2026-12-08] Align competition timelines to official schedule and format ISO timeline dates
 
 - **Tipe:** Bugfix & Content Update (FE + BE + D1 Migration)

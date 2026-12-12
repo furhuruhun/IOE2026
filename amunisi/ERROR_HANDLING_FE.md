@@ -136,7 +136,7 @@ export const ERROR_MESSAGES: Record<string, {
   TEAM_NOT_PUBLIC: { message: 'Tim ini tidak lagi membuka pendaftaran publik', treatment: 'toast' },
   REGISTRATION_CLOSED: { message: 'Pendaftaran untuk batch ini sudah ditutup', treatment: 'inline-banner' },
   QUOTA_FULL: { message: 'Kuota sudah penuh', treatment: 'inline-banner' },
-  FILE_TOO_LARGE: { message: 'Ukuran file melebihi 500 KB', treatment: 'inline-field' },
+  FILE_TOO_LARGE: { message: 'Ukuran file melebihi 20 MB', treatment: 'inline-field' },
   INVALID_FILE_FORMAT: { message: 'Format file tidak sesuai', treatment: 'inline-field' },
   REQUIREMENT_LOCKED: { message: 'Dokumen ini sudah disetujui dan tidak bisa diubah lagi', treatment: 'toast' },
   DEADLINE_PASSED: { message: 'Batas waktu sudah berakhir. File yang sudah kamu kirim tetap tersimpan, tapi tidak bisa diunggah ulang', treatment: 'inline-field' },
